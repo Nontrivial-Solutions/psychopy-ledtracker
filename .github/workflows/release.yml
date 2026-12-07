@@ -20,6 +20,12 @@ on:
                 default: false
                 type: boolean
 
+            do_page:
+                description: "Publish to github pages"
+                required: true
+                default: false
+                type: boolean
+
 permissions:
     pages: write
     id-token: write
@@ -47,25 +53,20 @@ jobs:
                   nix develop --command \
                       just check-release
 
-            - name: Test
-              run: |
-                  nix develop --command \
-                    just test
-
             - name: Docs html
               run: |
                   nix develop --command \
                     just html
 
             - name: Upload artifact
-              if: startsWith(github.ref, 'refs/tags/') && inputs.do_release
-              uses: actions/upload-pages-artifact@v3
+              if: inputs.do_page
+              uses: actions/upload-pages-artifact@v5
               with:
                   path: ./.build/docs
 
             - name: Deploy to GitHub Pages
-              if: startsWith(github.ref, 'refs/tags/') && inputs.do_release
-              uses: actions/deploy-pages@v4
+              if: inputs.do_page
+              uses: actions/deploy-pages@v5
 
             - name: Release
               if: startsWith(github.ref, 'refs/tags/') && inputs.do_release

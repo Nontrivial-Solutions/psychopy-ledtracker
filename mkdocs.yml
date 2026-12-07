@@ -35,8 +35,8 @@ theme:
         - toc.follow
         - navigation.top
         - content.code.copy
-repo_name: Nontrivial-Solutions/psychopy-ledstrip
-repo_url: https://github.com/Nontrivial-Solutions/psychopy-ledstrip
+repo_name: Nontrivial-Solutions/psychopy-fastrak
+repo_url: https://github.com/Nontrivial-Solutions/psychopy-fastrak
 extra_css:
     - https://unpkg.com/katex@0/dist/katex.min.css
     - "infra/css/colors.css"
@@ -52,7 +52,7 @@ extra_javascript:
 
 watch:
     - docs
-    # - psychopy_ledstrip
+    - psychopy_ledstrip
 
 plugins:
     - search:
@@ -71,10 +71,10 @@ plugins:
                       preload_modules:
                           - serial
                       docstring_section_style: spacy
-    # - api-autonav:
-    #       modules: ["./psychopy_ledstrip/"]
-    #       nav_section_title: "Implementation Reference"
-    #       api_root_uri: "reference"
+     - api-autonav:
+            modules: ["./psychopy_ledstrip/"]
+           nav_section_title: "Implementation Reference"
+           api_root_uri: "reference"
     - awesome-nav
 markdown_extensions:
     - attr_list
