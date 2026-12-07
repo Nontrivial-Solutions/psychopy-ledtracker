@@ -1,12 +1,33 @@
 ---
-title: Lab tooling
+title: LED Head Tracking Psychopy Plugin 
 authors:
-  - joe_starr
+   joe_starr
 ---
+
+![PyPI Version](https://img.shields.io/pypi/v/psychopy-ledstrip)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](<https://opensource.org/licenses/MIT>)
 
 ![hero](./infra/assets/logo.svg)
 
 [![White Logo image](https://brainmade.org/white-logo.svg)](https://brainmade.org)
+
+## Install
+
+To install in a Psychopy Studio environment run the following:
+
+### Command Prompt
+
+```batch
+cd %appdata%\psychopy4
+.uv\uv.exe pip install psychopy-ledstrip --python .\.python\2026.1.3
+```
+
+### PowerShell  
+
+```batch
+cd $env:APPDATA\psychopy4
+./.uv/uv.exe pip install psychopy-ledstrip --python ./.python/2026.1.3
+```
 
 ## Note to Reader
 
@@ -16,8 +37,8 @@ authors:
 
 The following document describes the "rules" and expectation for the tool. The
 ["Code Comments"](./lib/files/) page contains the technical context descriptions found in the source
-files. The ["Use Cases"](./use_cases/) page contains a collection of use cases and a use case
-diagram for the tool. The ["Decisions"](./madr/) page contains a collection of
+files. The ["Use Cases"](./use_cases/) page contains a collection of usecases and a usecase diagram
+for the tool. The ["Decisions"](./madr/) page contains a collection of
 [architectural decision records](https://adr.github.io/madr/) [@Kopp2018] giving context on why this
 tool is the way it is.
 
@@ -69,13 +90,51 @@ Files and directories shall be lower case, where capital is not required by a to
 `' '`.
 
 ```text
-
-
+📁 .
+├── 📁 .github
+│   ├── 📁 ISSUE_TEMPLATE
+│   ├── 📁 PULL_REQUEST_TEMPLATE
+│   ├── 📁 workflows
+│   └── 📝 pull_request_template.md
+├── 📁 .vscode
+│   └── ⚙️ launch.json
+├── 📁 docs
+│   ├── 📁 content
+│   │   ├── 📁 madr
+│   │   └── 📁 units
+│   ├── 📁 infra
+│   └── 📖 README.md
+├── 📁 psychopy_ledstrip 
+│   ├── 📁 component 
+│   ├── 📁 hardware 
+│   ├── 📁 wrapper 
+│   └── 🐍 __init__.py
+├── 📁 test 
+│   ├── 📁 component 
+│   ├── 📁 hardware 
+│   ├── 📁 wrapper 
+│   ├── 🐍 test_<unit>.py 
+│   └── 🐍 __init__.py
+├── ⚙️ .editorconfig
+├── 🙈 .gitignore
+├── 🛠️ .pre-commit-config.yaml
+├── ⚙️ .rumdl.toml
+├── ❄️ flake.lock
+├── ❄️ flake.nix
+├── 🛠️ Justfile
+├── 📜 LICENSE
+├── 📄 mkdocs.yml
+├── 🐍 pyproject.toml
+└── 🔒 uv.lock
 ```
 
 ### Directories of Interest
 
-- Docs: This directory contains the high level documentation for the tool.
+- docs: This directory contains the high level documentation for the tool.
+- psychopy_ledstrip : This directory contains the source code of the tool.
+- test: This directory contains the test code of the tool.
+- .github: This directory contains the GitHub infrastructure.  
+- .vscode: This directory contains the debugger configuration.  
 
 ### Define a Unit
 
@@ -86,13 +145,50 @@ must be detectable. A segfault is okay, an off by one error that computes the wr
 
 #### Unit Testing
 
+Each internal unit shall have a unit test suite.
+
 #### Integration Testing
+
+The plugin shall have manual integration testing.
 
 ### Requirements
 
+There will be no unit testings for the project.
+
 #### Functional Requirements
 
-##### Use Cases  
+Requirements are documented by [ADR](./content/madr/index.md). Usecases not covered by generated
+code are omitted as they follow the PsychoPy plugin design requirements.
+
+```mermaid
+flowchart LR
+  aT["👤 Time"]
+
+  CLS(["Command LED State"])
+  CLF(["Command LED Off"])
+  CLN(["Command LED On"])
+  SLS(["Setup LED Array"])
+  RLS(["Reset LED Array"])
+  GFP(["Get Fastrak Position"])
+  VLS(["Validate LED State"])
+  SLC(["Set LED Count"])
+  SLAO(["Command LED Array Off"])
+
+  aT --> CLN 
+  aT --> CLF
+  aT --> SLS 
+  aT --> RLS 
+  aT --> GFP 
+
+  CLN -. include .-> CLS
+  CLF -. include .-> CLS
+  SLAO -. include .-> CLS
+  SLC -. include .-> CLS
+  CLS -. include .-> VLS
+  RLS -. include .-> SLAO 
+  SLS -. include .-> SLC 
+  SLS -. include .-> SLAO 
+```
 
 ##### Architectural Decisions
 
@@ -124,7 +220,7 @@ The following is the order of operations for the proposal of a MADR:
 
 ##### Colors
 
-Diagrams included in documentation for features (use case and unit descriptions) are expected to use
+Diagrams included in documentation for features (usecase and unit descriptions) are expected to use
 the [COLORS](https://clrs.cc) color palette.
 
 ##### Technologies
@@ -142,4 +238,4 @@ the [COLORS](https://clrs.cc) color palette.
 
 ###### Documentation of Implementation
 
-###### Code Style Guide
+Matches the [psychopy-fastrak](https://github.com/Nontrivial-Solutions/psychopy-fastrak) plugin.
