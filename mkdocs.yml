@@ -52,7 +52,7 @@ extra_javascript:
 
 watch:
     - docs
-    # - psychopy_ledstrip
+    - psychopy_ledstrip
 
 plugins:
     - search:
@@ -71,10 +71,10 @@ plugins:
                       preload_modules:
                           - serial
                       docstring_section_style: spacy
-    # - api-autonav:
-    #       modules: ["./psychopy_ledstrip/"]
-    #       nav_section_title: "Implementation Reference"
-    #       api_root_uri: "reference"
+    - api-autonav:
+          modules: ["./psychopy_ledstrip/"]
+          nav_section_title: "Implementation Reference"
+          api_root_uri: "reference"
     - awesome-nav
 markdown_extensions:
     - attr_list
